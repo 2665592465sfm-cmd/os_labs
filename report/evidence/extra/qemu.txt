@@ -1,0 +1,66 @@
+$ qemu-system-riscv64 -machine virt -nographic -bios default -device loader,file=bin/ucore.img,addr=0x80200000
+
+OpenSBI v0.4 (Jul  2 2019 11:53:53)
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name          : QEMU Virt Machine
+Platform HART Features : RV64ACDFIMSU
+Platform Max HARTs     : 8
+Current Hart           : 0
+Firmware Base          : 0x80000000
+Firmware Size          : 112 KB
+Runtime SBI Version    : 0.1
+
+PMP0: 0x0000000080000000-0x000000008001ffff (A)
+PMP1: 0x0000000000000000-0xffffffffffffffff (A,R,W,X)
+DTB Init
+HartID: 0
+DTB Address: 0x82200000
+Physical Memory from DTB:
+  Base: 0x0000000080000000
+  Size: 0x0000000008000000 (128 MB)
+  End:  0x0000000087ffffff
+DTB init completed
+(THU.CST) os is loading ...
+
+Special kernel symbols:
+  entry  0xc020004a (virtual)
+  etext  0xc02051c6 (virtual)
+  edata  0xc020b030 (virtual)
+  end    0xc020f540 (virtual)
+Kernel executable memory footprint: 62KB
+memory management: default_pmm_manager
+physical memory map:
+  memory: 0x0000000008000000, [0x0000000080000000, 0x0000000087ffffff].
+Page descriptors: VA=0xffffffffc0210000 bytes=2097152; free start=0x0000000080410000 pages=31728
+check_alloc_page() succeeded!
+check_pgdir() succeeded!
+check_boot_pgdir() succeeded!
+use SLOB allocator
+kmalloc_init() succeeded!
+check_vma_struct() succeeded!
+check_vmm() succeeded.
+Lab4 extra: mapping aliases, same-page permissions, replacement and idempotent remove PASS
+Lab4 extra: actual load/remap/store observes the new page after TLB invalidation PASS
+Lab4 extra: first/second table allocation failure and existing-parent preservation PASS
+Lab4 extra: PCB defaults, PCB/stack/mm failures and process-limit rollback PASS
+Lab4 extra: unique PID/hash, parent, independent aligned stacks and first-run frame PASS
+++ setup timer interrupts
+Lab4 extra: two workers x 25 yields, s0-s11/sp/ra and stack sentinels PASS
+Lab4 extra: skip sleeping/zombie, synthetic idle fallback, self-selection and IRQ state PASS
+Lab4 extra: ALL PASS
+this initproc, pid = 1, name = "init"
+To U: "Hello world!!".
+To U: "en.., Bye, Bye. :)"
+kernel panic at kern/process/proc.c:208:
+    process exit!!.
+
+Welcome to the kernel debug monitor!!
+Type 'help' for a list of commands.

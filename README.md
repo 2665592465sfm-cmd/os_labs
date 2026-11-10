@@ -1,33 +1,11 @@
-# 操作系统实验仓库
+# 操作系统 Lab4：页映射与内核线程
 
-本仓库用于提交操作系统实验课程的源代码、实验报告、提示词和测试截图。
+本分支为 Lab4 本地交付，基于教师 lab4.zip，实现页映射维护、内核线程创建及协作调度。官方评分 30/30，补充故障/边界测试及真实 QEMU/GDB 检查通过。
 
-## 分支规范
+- [实验报告](report/report.md)
+- [完整模块提示词](report/prompt.md)
+- [实验方法、测例与边界](report/test-plan.md)
+- [演示步骤与手动 GDB](report/debug-plan.md)
+- [源代码及运行说明](code/README.md)
 
-- 一次实验对应一个分支，依次命名为 `lab1`、`lab2`、`lab3` 等。
-- 每个实验分支必须包含 `code` 和 `report` 两个文件夹。
-- `code` 存放本次实验的源代码。
-- `report/report.md` 是实验报告。
-- `report/prompt.md` 汇总本次实验使用过的全部提示词。
-- `report/images` 存放实验报告中引用的测试截图。
-
-## 每次实验的操作流程
-
-开始新实验时，先回到 `main`，再创建对应分支：
-
-```powershell
-git switch main
-git pull
-git switch -c lab2
-```
-
-完成实验后提交并推送：
-
-```powershell
-git add .
-git commit -m "Complete lab2"
-git push -u origin lab2
-```
-
-提交前使用 `git status` 检查文件，避免上传密码、密钥、编译产物或无关的大文件。
-
+报告人员信息尚待小组核对。原始运行与调试记录在 report/evidence，截图仅保留报告引用的六张。完整进程退出回收、用户 fork 和抢占调度不在本次实现范围。

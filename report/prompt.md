@@ -86,3 +86,29 @@ switch_to 仅按结构偏移保存/恢复 ra、sp、s0..s11，不负责调度决
 只有实际运行过的覆盖写通过，未执行项标待验证；报告不编造组员分工、模型或 bug。
 ```
 
+
+## P4 的实际迭代：明确多架构 GDB 的目标架构
+
+```text
+[PROMPT]
+首轮原 make grade 为 0/30，原始诊断显示 GDB 没加载 ELF 时拒绝目标描述并报 Truncated register 37。修复调试启动配置，不改变评分脚本、测试、评分总分或内核行为。
+[RELY]
+原 grade.sh 在连接前未加载 ELF 或设置架构；当前 riscv64-unknown-elf-gdb 是 multiarch GDB 12.1。Makefile 已有 GDB 工具入口。
+[GUARANTEE]
+增加最小启动器，完整透传原参数，在原批处理前先设置 riscv:rv64；仅将 Makefile 的 GDB 指向该启动器。
+[SPECIFICATION]
+原断点和 continue 命令不改；记录首轮错误、显式架构对比与重跑结果。不得把未运行或失败的内核测试改成 PASS。
+```
+
+## P4 的实际迭代：按优化后的执行路径观测
+
+```text
+[PROMPT]
+修复 GDB 观察工具自身的问题，保持内核和教师测试不变。首轮 page_remove 符号被 O2 内联并由链接回收，后续断言行号落入冷失败块；satp 的有符号右移还会把 MODE=8 误读为负数。
+[RELY]
+真实 ELF/DWARF、check_pgdir 源码、现有完整失败日志、RV64 的 satp 位定义。
+[GUARANTEE]
+可重复的真实硬件断点和单步脚本，包含原始命令/输出及失败日志。
+[SPECIFICATION]
+根据实际调用处定位内联 page_remove，单步至 PTE 清零和 ref 减一，设置步数上限避免无限调试；不依赖断言失败分支的源行断点。以 unsigned long 解读 satp 再取高四位，核对根 PPN。真实单步 14 次保存和 14 次恢复，并验证实际首次 sret/函数参数链路。
+```

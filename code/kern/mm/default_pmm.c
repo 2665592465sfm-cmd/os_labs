@@ -1,9 +1,108 @@
 #include <pmm.h>
 #include <list.h>
-#include <best_fit_pmm.h>
+#include <default_pmm.h>
 #include <stdio.h>
 
-//lab2 请补充你在lab2中的代码
+//lab2 2412396 继承 Best-Fit；接口保持 default_pmm_manager
+
+static free_area_t best_area;
+#define free_list (best_area.free_list)
+#define nr_free (best_area.nr_free)
+static void best_fit_check(void);
+
+static void best_fit_init(void) {
+    list_init(&free_list);
+    nr_free = 0;
+}
+
+// Keep address order for coalescing; choose by size only at allocation time.
+static void best_fit_insert(struct Page *base, size_t n) {
+    list_entry_t *pos = list_next(&free_list);
+    while (pos != &free_list && le2page(pos, page_link) < base) pos = list_next(pos);
+    struct Page *prev = list_prev(pos) == &free_list ? NULL : le2page(list_prev(pos), page_link);
+    struct Page *next = pos == &free_list ? NULL : le2page(pos, page_link);
+    assert(prev == NULL || prev + prev->property <= base);
+    assert(next == NULL || base + n <= next);
+    base->property = n;
+    SetPageProperty(base);
+    list_add_before(pos, &base->page_link);
+    if (prev != NULL && prev + prev->property == base) {
+        prev->property += base->property;
+        ClearPageProperty(base);
+        base->property = 0;
+        list_del(&base->page_link);
+        base = prev;
+    }
+    if (next != NULL && base + base->property == next) {
+        base->property += next->property;
+        ClearPageProperty(next);
+        next->property = 0;
+        list_del(&next->page_link);
+    }
+}
+
+static void best_fit_init_memmap(struct Page *base, size_t n) {
+    assert(n > 0);
+    for (struct Page *p = base; p < base + n; ++p) {
+        assert(PageReserved(p));
+        p->flags = p->property = 0;
+        set_page_ref(p, 0);
+    }
+    best_fit_insert(base, n);
+    nr_free += n;
+}
+
+static struct Page *best_fit_alloc_pages(size_t n) {
+    assert(n > 0);
+    if (n > nr_free) return NULL;
+    struct Page *best = NULL;
+    for (list_entry_t *le = list_next(&free_list); le != &free_list; le = list_next(le)) {
+        struct Page *p = le2page(le, page_link);
+        if (p->property >= n && (best == NULL || p->property < best->property)) {
+            best = p;
+            if (p->property == n) break;
+        }
+    }
+    if (best == NULL) return NULL;
+    size_t length = best->property;
+    list_entry_t *prev = list_prev(&best->page_link);
+    list_del(&best->page_link);
+    ClearPageProperty(best);
+    best->property = 0;
+    if (length > n) {
+        struct Page *rest = best + n;
+        rest->property = length - n;
+        SetPageProperty(rest);
+        list_add(prev, &rest->page_link);
+    }
+    nr_free -= n;
+    return best;
+}
+
+static void best_fit_free_pages(struct Page *base, size_t n) {
+    assert(n > 0 && base >= pages && base + n <= pages + npage - nbase);
+    for (struct Page *p = base; p < base + n; ++p) {
+        assert(!PageReserved(p) && !PageProperty(p));
+        p->flags = p->property = 0;
+        set_page_ref(p, 0);
+    }
+    best_fit_insert(base, n);
+    nr_free += n;
+}
+
+static size_t best_fit_nr_free_pages(void) { return nr_free; }
+
+const struct pmm_manager default_pmm_manager = {
+    .name = "default_pmm_manager",
+    .init = best_fit_init,
+    .init_memmap = best_fit_init_memmap,
+    .alloc_pages = best_fit_alloc_pages,
+    .free_pages = best_fit_free_pages,
+    .nr_free_pages = best_fit_nr_free_pages,
+    .check = best_fit_check,
+};
+
+
 
 // Framework tests: students must not modify basic_check or best_fit_check.
 static void

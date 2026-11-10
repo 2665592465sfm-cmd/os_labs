@@ -87,7 +87,49 @@ size_t nr_free_pages(void)
     return ret;
 }
 
-//lab2 请补充你在lab2中的代码
+//lab2 2412396
+static void page_init(void) {
+    extern char end[];
+    uint64_t base = get_memory_base(), size = get_memory_size();
+    // nbase and the bootstrap mapping are fixed by this board's framework.
+    if (base != DRAM_BASE || size == 0 || size > ~(uint64_t)0 - base) {
+        panic("invalid DTB memory range");
+    }
+    uint64_t mem_end = base + size;
+    cprintf("physical memory map:\n  memory: 0x%016lx, [0x%016lx, 0x%016lx].\n",
+            size, base, mem_end - 1);
+    uint64_t maxpa = mem_end < (KERNTOP - PHYSICAL_MEMORY_OFFSET) ? mem_end : (KERNTOP - PHYSICAL_MEMORY_OFFSET);
+    maxpa = ROUNDDOWN(maxpa, PGSIZE);
+    va_pa_offset = PHYSICAL_MEMORY_OFFSET;
+    npage = PPN(maxpa);
+    if (npage <= nbase) panic("no manageable physical pages");
+    uintptr_t desc_va = ROUNDUP((uintptr_t)end, PGSIZE);
+    uintptr_t desc_pa = PADDR(desc_va);
+    size_t desc_bytes = (npage - nbase) * sizeof(struct Page);
+    // Check before touching the descriptor array, including tiny-RAM cases.
+    if (desc_pa < (KERNBASE - PHYSICAL_MEMORY_OFFSET) || desc_pa > maxpa || desc_bytes > maxpa - desc_pa) {
+        panic("not enough RAM for Page descriptors");
+    }
+    pages = (struct Page *)desc_va;
+    for (size_t i = 0; i < npage - nbase; ++i) {
+        pages[i].flags = 0;
+        SetPageReserved(&pages[i]);
+        pages[i].property = 0;
+        set_page_ref(&pages[i], 0);
+        list_init(&pages[i].page_link);
+        list_init(&pages[i].pra_page_link);
+        pages[i].pra_vaddr = 0;
+    }
+    uintptr_t freemem = ROUNDUP(desc_pa + desc_bytes, PGSIZE);
+    if (freemem < maxpa) {
+        init_memmap(pa2page(freemem), (maxpa - freemem) / PGSIZE);
+    }
+    cprintf("Page descriptors: VA=0x%016lx bytes=%lu; free start=0x%016lx pages=%lu\n",
+            desc_va, desc_bytes, freemem, nr_free_pages());
+}
+
+
+
 
 static void enable_paging(void)
 {
@@ -220,7 +262,52 @@ struct Page *get_page(pde_t *pgdir, uintptr_t la, pte_t **ptep_store)
     return NULL;
 }
 
-//LAB4 function1 YOUR CODE
+//LAB4 function1 2412396
+static void page_remove_pte(pde_t *pgdir, uintptr_t la, pte_t *ptep)
+{
+    if (*ptep & PTE_V) {
+        struct Page *page = pte2page(*ptep);
+        assert(page_ref(page) > 0);
+        *ptep = 0;
+        tlb_invalidate(pgdir, la);
+        if (page_ref_dec(page) == 0) free_page(page);
+    }
+}
+
+void page_remove(pde_t *pgdir, uintptr_t la)
+{
+    pte_t *ptep = get_pte(pgdir, la, 0);
+    if (ptep != NULL) page_remove_pte(pgdir, la, ptep);
+}
+
+int page_insert(pde_t *pgdir, struct Page *page, uintptr_t la, uint32_t perm)
+{
+    pde_t *root_entry = &pgdir[PDX1(la)];
+    pde_t old_root = *root_entry;
+    pte_t *ptep = get_pte(pgdir, la, 1);
+    if (ptep == NULL) {
+        // get_pte may have created one table before its second allocation fails.
+        // Only undo a table this invocation owns; preserve pre-existing paths.
+        if (!(old_root & PTE_V) && (*root_entry & PTE_V)) {
+            struct Page *table = pde2page(*root_entry);
+            *root_entry = old_root;
+            tlb_invalidate(pgdir, la);
+            set_page_ref(table, 0);
+            free_page(table);
+        }
+        return -E_NO_MEM;
+    }
+    page_ref_inc(page);
+    if (*ptep & PTE_V) {
+        struct Page *old_page = pte2page(*ptep);
+        if (old_page == page) page_ref_dec(page);
+        else page_remove_pte(pgdir, la, ptep);
+    }
+    *ptep = pte_create(page2ppn(page), perm);
+    tlb_invalidate(pgdir, la);
+    return 0;
+}
+
 
 
 

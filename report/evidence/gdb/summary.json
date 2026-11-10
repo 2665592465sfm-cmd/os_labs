@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "actual_mapping_operations": true,
+  "alias_ref_before_remove": 2,
+  "alias_ref_after_remove": 1,
+  "context_bytes": 112,
+  "trapframe_bytes": 288,
+  "switch_registers_checked": 14,
+  "switch_instructions_stepped": 28,
+  "satp_mode": 8,
+  "satp_root_checked": true,
+  "first_run_chain": [
+    "schedule",
+    "proc_run",
+    "switch_to",
+    "forkret",
+    "forkrets",
+    "__trapret",
+    "sret",
+    "kernel_thread_entry",
+    "init_main"
+  ],
+  "sret_address": "0xffffffffc0200de0",
+  "init_argument": "Hello world!!",
+  "expected_end": "original do_exit panic -> kmonitor -> SBI shutdown"
+}

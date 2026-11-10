@@ -1,0 +1,131 @@
++set architecture riscv:rv64
+The target architecture is set to "riscv:rv64".
++target remote localhost:1238
+0x0000000000001000 in ?? ()
++thbreak *proc_init
+Hardware assisted breakpoint 1 at 0xffffffffc02035e4: file libs/list.h, line 42.
++continue
+
+Temporary breakpoint 1, proc_init () at libs/list.h:42
+42	    elm->prev = elm->next = elm;
++printf "PROCESS INITIALIZATION\n"
+PROCESS INITIALIZATION
++thbreak *cpu_idle
+Hardware assisted breakpoint 2 at 0xffffffffc02037f4: file kern/process/proc.c, line 334.
++continue
+
+Temporary breakpoint 2, cpu_idle () at kern/process/proc.c:334
+334	{
++set $idle = idleproc
++set $newproc = initproc
++set $newtf = initproc->tf
++printf "IDLE AND INIT READY\n"
+IDLE AND INIT READY
++p current->pid
+$1 = 0
++p nr_process
+$2 = 2
++p sizeof(struct context)
+$3 = 112
++p sizeof(struct trapframe)
+$4 = 288
++p/x $newproc->context
+$5 = {
+  ra = 0xffffffffc0203288,
+  sp = 0xffffffffc0411ee0,
+  s0 = 0x0,
+  s1 = 0x0,
+  s2 = 0x0,
+  s3 = 0x0,
+  s4 = 0x0,
+  s5 = 0x0,
+  s6 = 0x0,
+  s7 = 0x0,
+  s8 = 0x0,
+  s9 = 0x0,
+  s10 = 0x0,
+  s11 = 0x0
+}
++p/x *$newtf
+$6 = {
+  gpr = {
+    zero = 0x0,
+    ra = 0x0,
+    sp = 0xffffffffc0412000,
+    gp = 0x0,
+    tp = 0x8001be00,
+    t0 = 0x0,
+    t1 = 0x0,
+    t2 = 0x0,
+    s0 = 0xffffffffc0203296,
+    s1 = 0xffffffffc0205638,
+    a0 = 0x0,
+    a1 = 0x0,
+    a2 = 0x0,
+    a3 = 0x0,
+    a4 = 0x0,
+    a5 = 0x0,
+    a6 = 0x0,
+    a7 = 0x0,
+    s2 = 0x0,
+    s3 = 0x0,
+    s4 = 0x0,
+    s5 = 0x0,
+    s6 = 0x0,
+    s7 = 0x0,
+    s8 = 0x0,
+    s9 = 0x0,
+    s10 = 0x0,
+    s11 = 0x0,
+    t3 = 0x0,
+    t4 = 0x0,
+    t5 = 0x0,
+    t6 = 0x0
+  },
+  status = 0x8000000000046120,
+  epc = 0xffffffffc020323a,
+  badvaddr = 0x0,
+  cause = 0x0
+}
++if !(current == $idle && $idle->pid == 0 && $newproc->pid == 1 && nr_process == 2)
++if !(sizeof(struct context) == 112 && sizeof(struct trapframe) == 288)
++if !($newproc->context.ra == (unsigned long)forkret && $newproc->context.sp == (unsigned long)$newtf)
++thbreak *proc_run
+Hardware assisted breakpoint 3 at 0xffffffffc020375e: file kern/process/proc.c, line 320.
++continue
+
+Temporary breakpoint 3, proc_run (proc=0xffffffffc040e110) at kern/process/proc.c:320
+320	    assert(proc != NULL && proc->state == PROC_RUNNABLE);
++printf "SCHEDULER SELECTED INIT\n"
+SCHEDULER SELECTED INIT
++p current->pid
+$7 = 0
++p ((struct proc_struct *)$a0)->pid
+$8 = 1
++if !(current == $idle && $a0 == (unsigned long)$newproc)
++thbreak *switch_to
+Hardware assisted breakpoint 4 at 0xffffffffc0203810: file kern/process/switch.S, line 7.
++continue
+
+Temporary breakpoint 4, switch_to () at kern/process/switch.S:7
+7	    STORE ra, 0*REGBYTES(a0)
++printf "SWITCH ENTRY AND SV39 SATP\n"
+SWITCH ENTRY AND SV39 SATP
++set $from = (struct context *)$a0
++set $to = (struct context *)$a1
++p current->pid
+$9 = 1
++p/x $satp
+$10 = 0x8000000000080208
++p/x $a0
+$11 = 0xffffffffc040e040
++p/x $a1
+$12 = 0xffffffffc040e140
++p/x $sp
+$13 = 0xffffffffc0207fb0
++if !(current == $newproc && $from == &$idle->context && $to == &$newproc->context)
++if !(($satp >> 60) == 8 && ($satp & 0xfffffffffff) == (boot_pgdir_pa >> 12))
+++printf "FAIL: Sv39 root page number\n"
+FAIL: Sv39 root page number
+++quit 1
+[Inferior 1 (process 1) detached]

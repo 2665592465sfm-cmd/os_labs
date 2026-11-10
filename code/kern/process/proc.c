@@ -218,7 +218,121 @@ init_main(void *arg)
     return 0;
 }
 
-//LAB4 function2 YOUR CODE
+//LAB4 function2 2412396
+static struct proc_struct *alloc_proc(void)
+{
+    struct proc_struct *proc = kmalloc(sizeof(*proc));
+    if (proc != NULL) {
+        memset(proc, 0, sizeof(*proc));
+        proc->state = PROC_UNINIT;
+        proc->pid = -1;
+        proc->pgdir = boot_pgdir_pa;
+        list_init(&proc->list_link);
+        list_init(&proc->hash_link);
+    }
+    return proc;
+}
+
+static int copy_mm(uint32_t clone_flags, struct proc_struct *proc)
+{
+    // Lab4 creates kernel threads sharing the kernel page table, not user fork.
+    assert(current->mm == NULL);
+    proc->mm = NULL;
+    return 0;
+}
+
+static void copy_thread(struct proc_struct *proc, uintptr_t stack, struct trapframe *tf)
+{
+    proc->tf = (struct trapframe *)(proc->kstack + KSTACKSIZE - sizeof(*tf));
+    memcpy(proc->tf, tf, sizeof(*tf));
+    proc->tf->gpr.a0 = 0;
+    proc->tf->gpr.sp = stack ? stack : proc->kstack + KSTACKSIZE;
+    proc->context.ra = (uintptr_t)forkret;
+    proc->context.sp = (uintptr_t)proc->tf;
+}
+
+int do_fork(uint32_t clone_flags, uintptr_t stack, struct trapframe *tf)
+{
+    if (nr_process >= MAX_PROCESS) return -E_NO_FREE_PROC;
+    struct proc_struct *proc = alloc_proc();
+    if (proc == NULL) return -E_NO_MEM;
+    proc->parent = current;
+    int error = setup_kstack(proc);
+    if (error != 0) goto free_proc;
+    error = copy_mm(clone_flags, proc);
+    if (error != 0) goto free_stack;
+    copy_thread(proc, stack, tf);
+    bool intr_flag;
+    local_intr_save(intr_flag);
+    proc->pid = get_pid();
+    hash_proc(proc);
+    list_add_before(&proc_list, &proc->list_link);
+    ++nr_process;
+    wakeup_proc(proc);
+    local_intr_restore(intr_flag);
+    return proc->pid;
+free_stack:
+    put_kstack(proc);
+free_proc:
+    kfree(proc);
+    return error;
+}
+
+int kernel_thread(int (*fn)(void *), void *arg, uint32_t clone_flags)
+{
+    struct trapframe tf;
+    memset(&tf, 0, sizeof(tf));
+    tf.gpr.s0 = (uintptr_t)fn;
+    tf.gpr.s1 = (uintptr_t)arg;
+    asm volatile("mv %0, gp" : "=r"(tf.gpr.gp));
+    asm volatile("mv %0, tp" : "=r"(tf.gpr.tp));
+    tf.status = (read_csr(sstatus) | SSTATUS_SPP | SSTATUS_SPIE) & ~SSTATUS_SIE;
+    tf.epc = (uintptr_t)kernel_thread_entry;
+    return do_fork(clone_flags | CLONE_VM, 0, &tf);
+}
+
+void proc_init(void)
+{
+    list_init(&proc_list);
+    for (size_t i = 0; i < HASH_LIST_SIZE; ++i) list_init(&hash_list[i]);
+    nr_process = 0;
+    idleproc = alloc_proc();
+    assert(idleproc != NULL);
+    idleproc->pid = 0;
+    idleproc->state = PROC_RUNNABLE;
+    idleproc->kstack = (uintptr_t)bootstack;
+    idleproc->need_resched = 1;
+    set_proc_name(idleproc, "idle");
+    ++nr_process;
+    current = idleproc;
+    int pid = kernel_thread(init_main, "Hello world!!", 0);
+    assert(pid == 1);
+    initproc = find_proc(pid);
+    assert(initproc != NULL);
+    set_proc_name(initproc, "init");
+}
 
 
-//LAB4 function3 YOUR CODE
+
+//LAB4 function3 2412396
+void proc_run(struct proc_struct *proc)
+{
+    assert(proc != NULL && proc->state == PROC_RUNNABLE);
+    if (proc != current) {
+        bool intr_flag;
+        local_intr_save(intr_flag);
+        struct proc_struct *prev = current;
+        current = proc;
+        write_csr(satp, ((uintptr_t)8 << 60) | (proc->pgdir >> RISCV_PGSHIFT));
+        flush_tlb();
+        switch_to(&prev->context, &proc->context);
+        local_intr_restore(intr_flag);
+    }
+}
+
+void cpu_idle(void)
+{
+    while (1) {
+        if (current->need_resched) schedule();
+    }
+}

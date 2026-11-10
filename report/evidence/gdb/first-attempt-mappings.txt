@@ -1,0 +1,43 @@
++set architecture riscv:rv64
+The target architecture is set to "riscv:rv64".
++target remote localhost:1238
+0x0000000000001000 in ?? ()
++thbreak *page_insert
+Hardware assisted breakpoint 1 at 0xffffffffc0201fd2: file kern/mm/pmm.c, line 285.
++continue
+
+Temporary breakpoint 1, page_insert (pgdir=0xffffffffc0208000, page=page@entry=0xffffffffc021e380, la=la@entry=0, perm=perm@entry=0) at kern/mm/pmm.c:285
+285	    pde_t *root_entry = &pgdir[PDX1(la)];
++printf "FIRST PAGE INSERT ENTRY\n"
+FIRST PAGE INSERT ENTRY
++set $root = (unsigned long *)$a0
++set $mapped = (struct Page *)$a1
++set $insert_return = $ra
++p/x $a2
+$1 = 0x0
++p/x $a3
+$2 = 0x0
++p $mapped->ref
+$3 = 0
++if !($a2 == 0 && $mapped->ref == 0)
++thbreak *$insert_return
+Hardware assisted breakpoint 2 at 0xffffffffc02022ec: file kern/mm/pmm.c, line 348.
++continue
+
+Temporary breakpoint 2, 0xffffffffc02022ec in check_pgdir () at kern/mm/pmm.c:348
+348	    assert(page_insert(boot_pgdir_va, p1, 0x0, 0) == 0);
++printf "FIRST PAGE INSERT RETURN\n"
+FIRST PAGE INSERT RETURN
++p $mapped->ref
+$4 = 1
++p/x $root[0]
+$5 = 0x20103c11
++set $middle = (unsigned long *)((($root[0] >> 10) << 12) + va_pa_offset)
++set $leaf = (unsigned long *)((($middle[0] >> 10) << 12) + va_pa_offset)
++p/x $leaf[0]
+$6 = 0x20103801
++if !($a0 == 0 && $mapped->ref == 1 && ($leaf[0] & 1) && ($leaf[0] >> 10) == (($mapped - pages) + nbase))
++thbreak *page_remove
+/mnt/c/Users/26655/Documents/Codex/2026-09-23/w-2/outputs/os-labs-lab4/report/evidence/gdb/mappings.gdb:32: Error in sourced command file:
+No symbol "page_remove" in current context.
+[Inferior 1 (process 1) detached]

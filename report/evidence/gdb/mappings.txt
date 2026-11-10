@@ -1,0 +1,344 @@
++set architecture riscv:rv64
+The target architecture is set to "riscv:rv64".
++target remote localhost:1238
+0x0000000000001000 in ?? ()
++thbreak *page_insert
+Hardware assisted breakpoint 1 at 0xffffffffc0201fd2: file kern/mm/pmm.c, line 285.
++continue
+
+Temporary breakpoint 1, page_insert (pgdir=0xffffffffc0208000, page=page@entry=0xffffffffc021e380, la=la@entry=0, perm=perm@entry=0) at kern/mm/pmm.c:285
+285	    pde_t *root_entry = &pgdir[PDX1(la)];
++printf "FIRST PAGE INSERT ENTRY\n"
+FIRST PAGE INSERT ENTRY
++set $root = (unsigned long *)$a0
++set $mapped = (struct Page *)$a1
++set $insert_return = $ra
++p/x $a2
+$1 = 0x0
++p/x $a3
+$2 = 0x0
++p $mapped->ref
+$3 = 0
++if !($a2 == 0 && $mapped->ref == 0)
++thbreak *$insert_return
+Hardware assisted breakpoint 2 at 0xffffffffc02022ec: file kern/mm/pmm.c, line 348.
++continue
+
+Temporary breakpoint 2, 0xffffffffc02022ec in check_pgdir () at kern/mm/pmm.c:348
+348	    assert(page_insert(boot_pgdir_va, p1, 0x0, 0) == 0);
++printf "FIRST PAGE INSERT RETURN\n"
+FIRST PAGE INSERT RETURN
++p $mapped->ref
+$4 = 1
++p/x $root[0]
+$5 = 0x20103c11
++set $middle = (unsigned long *)((($root[0] >> 10) << 12) + va_pa_offset)
++set $leaf = (unsigned long *)((($middle[0] >> 10) << 12) + va_pa_offset)
++p/x $leaf[0]
+$6 = 0x20103801
++if !($a0 == 0 && $mapped->ref == 1 && ($leaf[0] & 1) && ($leaf[0] >> 10) == (($mapped - pages) + nbase))
++thbreak kern/mm/pmm.c:374
+Hardware assisted breakpoint 3 at 0xffffffffc0202428: file kern/mm/pmm.c, line 374.
++continue
+
+Temporary breakpoint 3, page_remove (la=0, pgdir=0xffffffffc0208000) at kern/mm/pmm.c:279
+279	    pte_t *ptep = get_pte(pgdir, la, 0);
++printf "FIRST PAGE REMOVE ENTRY\n"
+FIRST PAGE REMOVE ENTRY
++p $mapped->ref
+$7 = 2
++if !($mapped->ref == 2)
++set $remove_steps = 0
++while (($mapped->ref != 1 || $leaf[0] != 0) && $remove_steps < 300)
+++si
+0xffffffffc020242c	279	    pte_t *ptep = get_pte(pgdir, la, 0);
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc020242e	279	    pte_t *ptep = get_pte(pgdir, la, 0);
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0202430	279	    pte_t *ptep = get_pte(pgdir, la, 0);
+++set $remove_steps = $remove_steps + 1
+++si
+get_pte (pgdir=0xffffffffc0208000, la=la@entry=0, create=create@entry=0) at kern/mm/pmm.c:221
+221	    pde_t *pdep1 = &pgdir[PDX1(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d5a	221	    pde_t *pdep1 = &pgdir[PDX1(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d5e	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d60	221	    pde_t *pdep1 = &pgdir[PDX1(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d62	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d64	221	    pde_t *pdep1 = &pgdir[PDX1(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+222	    if (!(*pdep1 & PTE_V))
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d6a	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d6c	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d6e	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d70	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d72	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d74	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d76	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d78	222	    if (!(*pdep1 & PTE_V))
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d7c	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d7e	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d80	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d84	220	{
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201d88	222	    if (!(*pdep1 & PTE_V))
+++set $remove_steps = $remove_steps + 1
+++si
+234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e08	234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e0a	234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e0e	234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e14	234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e18	234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e1c	234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e20	234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e24	234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e28	234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e2c	234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e2e	234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e32	234	    pde_t *pdep0 = &((pte_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+235	    if (!(*pdep0 & PTE_V))
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e36	235	    if (!(*pdep0 & PTE_V))
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201e3a	235	    if (!(*pdep0 & PTE_V))
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201eac	247	    return &((pte_t *)KADDR(PDE_ADDR(*pdep0)))[PTX(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201eae	247	    return &((pte_t *)KADDR(PDE_ADDR(*pdep0)))[PTX(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201eb0	247	    return &((pte_t *)KADDR(PDE_ADDR(*pdep0)))[PTX(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201eb2	247	    return &((pte_t *)KADDR(PDE_ADDR(*pdep0)))[PTX(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201eb6	247	    return &((pte_t *)KADDR(PDE_ADDR(*pdep0)))[PTX(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201eba	247	    return &((pte_t *)KADDR(PDE_ADDR(*pdep0)))[PTX(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ebe	247	    return &((pte_t *)KADDR(PDE_ADDR(*pdep0)))[PTX(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ec2	247	    return &((pte_t *)KADDR(PDE_ADDR(*pdep0)))[PTX(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ec6	247	    return &((pte_t *)KADDR(PDE_ADDR(*pdep0)))[PTX(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ec8	247	    return &((pte_t *)KADDR(PDE_ADDR(*pdep0)))[PTX(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ecc	247	    return &((pte_t *)KADDR(PDE_ADDR(*pdep0)))[PTX(la)];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ece	248	}
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ed0	248	}
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ed2	248	}
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ed4	248	}
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ed6	248	}
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ed8	248	}
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201eda	248	}
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201edc	248	}
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ede	248	}
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201ee0	248	}
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0202434 in page_remove (la=0, pgdir=<optimized out>) at kern/mm/pmm.c:279
+279	    pte_t *ptep = get_pte(pgdir, la, 0);
+++set $remove_steps = $remove_steps + 1
+++si
+280	    if (ptep != NULL) page_remove_pte(pgdir, la, ptep);
+++set $remove_steps = $remove_steps + 1
+++si
+280	    if (ptep != NULL) page_remove_pte(pgdir, la, ptep);
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc020243a	280	    if (ptep != NULL) page_remove_pte(pgdir, la, ptep);
+++set $remove_steps = $remove_steps + 1
+++si
+page_remove_pte (la=0, ptep=0xffffffffc0410000, pgdir=<optimized out>) at kern/mm/pmm.c:266
+266	static void page_remove_pte(pde_t *pgdir, uintptr_t la, pte_t *ptep)
+++set $remove_steps = $remove_steps + 1
+++si
+268	    if (*ptep & PTE_V) {
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201bf4	268	    if (*ptep & PTE_V) {
+++set $remove_steps = $remove_steps + 1
+++si
+103	    if (PPN(pa) >= npage)
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201bfa in pte2page (pte=537933825) at kern/mm/pmm.h:129
+129	    return pa2page(PTE_ADDR(pte));
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201bfc in page_remove_pte (la=0, ptep=0xffffffffc0410000, pgdir=<optimized out>) at kern/mm/pmm.c:266
+266	static void page_remove_pte(pde_t *pgdir, uintptr_t la, pte_t *ptep)
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201bfe	266	static void page_remove_pte(pde_t *pgdir, uintptr_t la, pte_t *ptep)
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201c00	266	static void page_remove_pte(pde_t *pgdir, uintptr_t la, pte_t *ptep)
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201c02 in pa2page (pa=2151735296) at kern/mm/pmm.h:103
+103	    if (PPN(pa) >= npage)
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201c06	103	    if (PPN(pa) >= npage)
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201c0a	103	    if (PPN(pa) >= npage)
+++set $remove_steps = $remove_steps + 1
+++si
+107	    return &pages[PPN(pa) - nbase];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201c12	107	    return &pages[PPN(pa) - nbase];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201c14	107	    return &pages[PPN(pa) - nbase];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201c16	107	    return &pages[PPN(pa) - nbase];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201c1a	107	    return &pages[PPN(pa) - nbase];
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201c1e	107	    return &pages[PPN(pa) - nbase];
+++set $remove_steps = $remove_steps + 1
+++si
+page_ref (page=0xffffffffc021e380) at kern/mm/pmm.h:141
+141	    return page->ref;
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201c22 in page_remove_pte (la=0, ptep=0xffffffffc0410000, pgdir=<optimized out>) at kern/mm/pmm.c:270
+270	        assert(page_ref(page) > 0);
+++set $remove_steps = $remove_steps + 1
+++si
+271	        *ptep = 0;
+++set $remove_steps = $remove_steps + 1
+++si
+tlb_invalidate (la=0, pgdir=<optimized out>) at kern/mm/pmm.c:324
+324	    asm volatile("sfence.vma %0" : : "r"(la));
+++set $remove_steps = $remove_steps + 1
+++si
+page_ref_dec (page=0xffffffffc021e380) at kern/mm/pmm.h:160
+160	    page->ref -= 1;
+++set $remove_steps = $remove_steps + 1
+++si
+0xffffffffc0201c32	160	    page->ref -= 1;
+++set $remove_steps = $remove_steps + 1
+++si
+page_remove_pte (la=0, ptep=0xffffffffc0410000, pgdir=<optimized out>) at kern/mm/pmm.h:161
+161	    return page->ref;
+++set $remove_steps = $remove_steps + 1
++printf "FIRST PAGE REMOVE EFFECTS\n"
+FIRST PAGE REMOVE EFFECTS
++p $remove_steps
+$8 = 89
++p $mapped->ref
+$9 = 1
++p/x $leaf[0]
+$10 = 0x0
++if !($mapped->ref == 1 && $leaf[0] == 0)
++printf "PASS: mappings - actual insertion, PPN/ref and alias removal\n"
+PASS: mappings - actual insertion, PPN/ref and alias removal
++detach
+[Inferior 1 (process 1) detached]
++quit

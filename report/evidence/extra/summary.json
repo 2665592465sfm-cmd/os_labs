@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "same_page_reinsert": true,
+  "aliases_and_replacement": true,
+  "idempotent_remove": true,
+  "actual_load_remap_store": true,
+  "table_failure_budgets": [
+    0,
+    1
+  ],
+  "existing_parent_preserved_on_oom": true,
+  "mapping_test_all_pages_recovered": true,
+  "pcb_stack_mm_failures": true,
+  "process_limit": true,
+  "stack_and_frame_alignment": true,
+  "worker_count": 2,
+  "yields_per_worker": 25,
+  "callee_saved_registers": 12,
+  "stack_sentinels": true,
+  "skip_sleeping_zombie": true,
+  "idle_fallback": "synthetic selection, no actual idle switch",
+  "self_selection": true,
+  "interrupt_state_preserved": true,
+  "qemu_exit": 0,
+  "expected_end": "teacher do_exit panic -> original kmonitor -> SBI shutdown",
+  "scope": "single-hart kernel threads; no user fork, preemptive scheduling or process reaping"
+}

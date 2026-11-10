@@ -1,0 +1,90 @@
++ ulimit -t 30
++ exec qemu-system-riscv64 -nographic -machine virt -nographic -bios default -device loader,file=bin/ucore.img,addr=0x80200000 -serial file:.qemu.out -monitor null -no-reboot -S -gdb tcp::1234
+qemu-system-riscv64: terminating on signal 15 from pid 390 (sh)
+sym
+
++ brkaddr=ffffffffc02000a6
++ + sedecho ffffffffc02000a6 s/^c0/00/g
+
++ brkaddr_phys=ffffffffc02000a6
++ echo target remote localhost:1234
++ echo break *0xffffffffc02000a6
++ [ ffffffffc02000a6 != ffffffffc02000a6 ]
++ echo continue
++ riscv64-unknown-elf-gdb -batch -nx -x .gdb.in
++ kill 660
++ pts=10
++ quick_check check PMM [Test PMM] PASS
++ tag=check PMM
++ shift
++ check_result check PMM check_regexps [Test PMM] PASS
++ show_check_tag check PMM
++ echo+  check PMM:
+awk {printf "  -%-40s  ", $0}
+  -check PMM:                                + shift
++ [ ! -s .qemu.out ]
++ sleep 4
++ [ ! -s .qemu.out ]
++ fail
++ show_msg WRONG
++ echo WRONG
++ shift
++ [ 0 -gt 0 ]
++ expr 0 + 10
++ part_pos=10
++ echo no $qemu_out
+no $qemu_out
++ pts=10
++ quick_check check Process Create [Test Process Create] PASS
++ tag=check Process Create
++ shift
++ check_result check Process Create check_regexps [Test Process Create] PASS
++ show_check_tag check Process Create
++ echo+  check Process Create:
+awk {printf "  -%-40s  ", $0}
+  -check Process Create:                     + shift
++ [ ! -s .qemu.out ]
++ sleep 4
++ [ ! -s .qemu.out ]
++ fail
++ show_msg WRONG
++ echo WRONG
++ shift
++ [ 0 -gt 0 ]
++ expr 10 + 10
++ part_pos=20
++ echo no $qemu_out
+no $qemu_out
++ pts=10
++ quick_check check Schedule [Test Schedule] PASS this initproc, pid = 1, name = "init" To U: "Hello world!!". To U: "en.., Bye, Bye. :)"
++ tag=check Schedule
++ shift
++ check_result check Schedule check_regexps [Test Schedule] PASS this initproc, pid = 1, name = "init" To U: "Hello world!!". To U: "en.., Bye, Bye. :)"
++ show_check_tag check Schedule
++ + echo check Schedule:awk {printf "  -%-40s  ", $0}
+
+  -check Schedule:                           + shift
++ [ ! -s .qemu.out ]
++ sleep 4
++ [ ! -s .qemu.out ]
++ fail
++ show_msg WRONG
++ echo WRONG
++ shift
++ [ 0 -gt 0 ]
++ expr 20 + 10
++ part_pos=30
++ echo no $qemu_out
+no $qemu_out
++ show_final
++ update_score
++ expr 0 + 0
++ total=0
++ expr 0 + 30
++ total_pos=30
++ part=0
++ part_pos=0
++ echo Total Score: 0/30
+Total Score: 0/30
++ [ 0 -lt 30 ]
++ exit 1
