@@ -1,0 +1,101 @@
+{
+  "fetched_date": "2026-11-10",
+  "pages": [
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4.html",
+      "path": "lab4_lab4",
+      "sha256": "4243dd82449fa532db002196aede3d9e4faa508defd2009b67d24edb2eb88e2d",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_1_goals.html",
+      "path": "lab4_lab4_1_goals",
+      "sha256": "f83f8413895a805c81e0bcc1b3ec1395626fe0d2b59ffcc98d3b651655e58bb2",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_2_1_exercises.html",
+      "path": "lab4_lab4_2_1_exercises",
+      "sha256": "6396691bc07b3285d756545d7666e8fecd8ba0d3dccd22606758487bf855d8e5",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_2_2_files.html",
+      "path": "lab4_lab4_2_2_files",
+      "sha256": "11a9febd6c97f1610c26fd63e5772dda55d75c879ceeec143fedde59c7c77fab",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_2_labs.html",
+      "path": "lab4_lab4_2_labs",
+      "sha256": "431227ec03f44f894acbc3db697ae552608b2663f6c418442d70ccb9247fbcef",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_3_1_vmm_principles.html",
+      "path": "lab4_lab4_3_1_vmm_principles",
+      "sha256": "c62bdb35c6148840a17eab390adcf9a167db6cc75cb850935aef87b0f7755d2d",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_3_2_page_table_entry.html",
+      "path": "lab4_lab4_3_2_page_table_entry",
+      "sha256": "2c00469ff49219e93550f58ea7baecc4b26d43bc9ed38f56bc6b7fdb0eea9691",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_3_3_multilevel_page_tables.html",
+      "path": "lab4_lab4_3_3_multilevel_page_tables",
+      "sha256": "8b317c4d953621c815f2bd45992d47f54f13f389716db2b012d43377b40f9796",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_3_vmm.html",
+      "path": "lab4_lab4_3_vmm",
+      "sha256": "245b20731c07a6f0356c30bae13d3fa275e4abafc66c42395f7302ed4e06a5e0",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_4_1_pcb.html",
+      "path": "lab4_lab4_4_1_pcb",
+      "sha256": "c1b5c8386b8eaa8ea6a3c171e04fc2e935673e9fc1c3e76320d75ca6e1a4c023",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_4_2_1_create_kthread_idleproc.html",
+      "path": "lab4_lab4_4_2_1_create_kthread_idleproc",
+      "sha256": "e3ad720005b273e90fe8ba76d5583f0078ab95adb385c3c2ff5c28c6fc400a23",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_4_2_2_create_kthread_initproc.html",
+      "path": "lab4_lab4_4_2_2_create_kthread_initproc",
+      "sha256": "cafb79f1f9c489243d1c9683d129749ec47292d0859f7031a2e5e4ee61de0be6",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_4_2_3_sched_run_kthread.html",
+      "path": "lab4_lab4_4_2_3_sched_run_kthread",
+      "sha256": "2a58796f7893b886d06e57d1cc8f4a953d49d2f2d76235d53d25c17f09992224",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_4_2_create_exec_kernel_thread.html",
+      "path": "lab4_lab4_4_2_create_exec_kernel_thread",
+      "sha256": "d1242abde1a7d3e589ec3d773fb9d7c7b4b047e1637ae031eee838e22becdbe6",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_4_kernel_thread_management.html",
+      "path": "lab4_lab4_4_kernel_thread_management",
+      "sha256": "8533a560ceb125ca3d31195a3976dfa2438526689612e56543874f9916d6da9f",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab4/lab4_5_labs_requirement.html",
+      "path": "lab4_lab4_5_labs_requirement",
+      "sha256": "3cb7c6cac3706b40f0b6bbd54e329451757a6e9a9e8fd1c4e8ef63a2967c0059",
+      "links": []
+    }
+  ]
+}
