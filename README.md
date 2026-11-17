@@ -8,4 +8,4 @@
 - [演示步骤与手动 GDB](report/debug-plan.md)
 - [源代码及运行说明](code/README.md)
 
-报告人员信息尚待小组核对。原始运行与调试记录在 report/evidence，截图仅保留报告引用的六张。完整进程退出回收、用户 fork 和抢占调度不在本次实现范围。
+最终实验报告以本分支 report/report.md 为准。原始运行与调试记录在 report/evidence，截图仅保留报告引用的六张。完整进程退出回收、用户 fork 和抢占调度不在本次实现范围。
