@@ -1,33 +1,24 @@
-# 操作系统实验仓库
+# uCore Lab5 用户进程
 
-本仓库用于提交操作系统实验课程的源代码、实验报告、提示词和测试截图。
+本仓库按本学期《riscv64-ucore 操作系统实验指导书》的 Lab5 要求组织。在 Ubuntu 22.04 下使用课程工具链和 QEMU 4.1.1。进入仓库后运行。
 
-## 分支规范
-
-- 一次实验对应一个分支，依次命名为 `lab1`、`lab2`、`lab3` 等。
-- 每个实验分支必须包含 `code` 和 `report` 两个文件夹。
-- `code` 存放本次实验的源代码。
-- `report/report.md` 是实验报告。
-- `report/prompt.md` 汇总本次实验使用过的全部提示词。
-- `report/images` 存放实验报告中引用的测试截图。
-
-## 每次实验的操作流程
-
-开始新实验时，先回到 `main`，再创建对应分支：
-
-```powershell
-git switch main
-git pull
-git switch -c lab2
+```bash
+cd labcodes/lab5
+source ~/os-course/env.sh
+make grade
+make -j4
+make qemu
 ```
 
-完成实验后提交并推送：
+运行 GDB 陷入跟踪与两种进程复制模式的边界测例。
 
-```powershell
-git add .
-git commit -m "Complete lab2"
-git push -u origin lab2
+```bash
+bash tools/verify_ecall.sh
+bash tools/verify_ecall.sh host
+bash tools/verify_lab5.sh eager
+bash tools/verify_lab5.sh cow
 ```
 
-提交前使用 `git status` 检查文件，避免上传密码、密钥、编译产物或无关的大文件。
+`make grade` 默认使用逐页复制。切换到写时复制重新运行课程评分时使用 `make LAB5_COW=1 grade`。在同一个目录手工切换构建模式前先运行 `make clean`，避免复用另一模式的目标文件。
 
+- [本学期 Lab5 手册](http://oslab.mobisys.top/lab2026/_book/lab5/lab5.html)

@@ -29,3 +29,10 @@ out/
 __pycache__/
 *.py[cod]
 
+
+# Generated kernel and validation outputs
+labcodes/lab5/bin/
+labcodes/lab5/obj/
+labcodes/lab5/test-output/
+labcodes/lab5/.qemu*.out
+labcodes/lab5/.gdb.in

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+labcodes/lab5/report/evidence/*.txt -text
+labcodes/lab5/report/evidence/course-sources.json -text
