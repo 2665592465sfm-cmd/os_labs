@@ -1,0 +1,80 @@
+{
+  "original_archive_sha256": "4dd863d539fc70eb6df24eaab2b45cda7cbf9c7d47817fbee20bda4926b42ae2",
+  "original_files": 96,
+  "modified_from_original": [
+    "Makefile",
+    "kern/mm/default_pmm.c",
+    "kern/mm/kmalloc.c",
+    "kern/mm/kmalloc.h",
+    "kern/mm/mmu.h",
+    "kern/mm/pmm.c",
+    "kern/mm/pmm.h",
+    "kern/mm/vmm.c",
+    "kern/process/proc.c",
+    "kern/process/switch.S",
+    "kern/schedule/sched.c",
+    "kern/syscall/syscall.c",
+    "kern/trap/trap.c",
+    "kern/trap/trapentry.S",
+    "user/libs/syscall.c",
+    "user/libs/syscall.h",
+    "user/libs/ulib.c",
+    "user/libs/ulib.h"
+  ],
+  "original_test_files_sha256": {
+    "tools/grade.sh": "a23381232a8231db5974a3d3b6910da912c2a21cb508019476e06534cef38ee9",
+    "tools/inject.py": "6ff9a71187a3167880201a416c4c0ec59a91f696d5e1827f86c195087fd4b893",
+    "tools/test_lab5.c": "c2893891c97e5ef0995c8cead8d15885975e677b8e2e290e4f700b14541de4c7",
+    "tools/test_lab5.h": "2ba6e78271d2badb8721c9706eaca2410b828086f02a5c29388ac5104bea0c1c",
+    "user/badarg.c": "cf709d554aaecd51ae3f9ae0eb9ebb2d0f89c7025ff75d2d392651cc45252349",
+    "user/badsegment.c": "d8b8f82e6d91c4937b1fe8679709673ce4f3b738068e8e327aa465f137e4e5a4",
+    "user/divzero.c": "fb2c3a5a9e065288f8880c55e2cb4a13f7b132127ad112cf4e2b5692a44513a4",
+    "user/exit.c": "28c9ba9dd92d60475ff21e3e364054b7adaa3df75738a7a10d5158e65a6619d2",
+    "user/faultread.c": "eea91ffd40b8a0973e63f13e97761881c5f4fb5af6b956c9e464dc3ce9e27b2d",
+    "user/faultreadkernel.c": "74a0d2d884ec594515bc06111e5696668f1e64f72f373b904fc32c98a5aa9794",
+    "user/forktest.c": "c6a3e179f6e540d871c4918f50df7eef7068a6c337550fc947d9f19b9db56fd6",
+    "user/forktree.c": "333c216baab96efe906ddbf4b4ba10c398a45a28cd27d6358031c1e0804e2a01",
+    "user/hello.c": "0c6cc7d63fa1078166d18944a8ea26942e2e9819a02135367e6707387ccccdef",
+    "user/pgdir.c": "7fffb42058a72b158db0e518f8cc40cbe5277a007cbd31e5b3942c84872772f0",
+    "user/softint.c": "1574e4f290cd560a5ebd8ff802afa62f7b2685d2a61dd8214fca1817661ee2ea",
+    "user/spin.c": "ad9efcebbc45839283227597e2f87b25cade034fa840fee17bf6796e935338d1",
+    "user/testbss.c": "12280ebf77388cb4d2d47d913d5132c5bbacad0ab70bbc60f4ce0d84f3a1bd11",
+    "user/waitkill.c": "42c3b409a5e1fcca988fc345c8896c1fa321342447607e65ae42cd7a16ac46d9",
+    "user/yield.c": "29b9dd6349845b9e50280b3932f6c4f30cd266c37fdc0a5d3016cfe40f026bde"
+  },
+  "evidence_sha256": {
+    "build.txt": "705d13ddd122d04d5d099d5a1fcb6e5e61ae72a156efe0c731f69c1668c6d571",
+    "default-run.txt": "c7dc523dbfcd84a0aa730eddb152aaf2210a8d83dbe3b8fd7de806674195744c",
+    "ecall-dual.txt": "8ddaf6996148fdb67e2fccc2154e8b614ca49c99234d4bd3704650adea4d534f",
+    "ecall.txt": "c7a361a9433d768e224f2778adc3657c03315b3aa5c4f804b47c7a51a32ac7c9",
+    "edges-cow.txt": "58c66d4d1e3af3960337caf759624ff070d76796b77f9e04754a2e715d30b6f4",
+    "edges-eager.txt": "192c19760368abf2d939d91d163449669e00eb10db5733b3b982801aec212084",
+    "environment.txt": "ace349dd8c01b737b5cde2d9afe88c906b91be138df4d530fb54184a24e7cebe",
+    "grade-cow.txt": "87b6f9333a86c7f47abfe469443a8ac37541e4b03f1e2c1e3276686cda9d2afc",
+    "grade.txt": "347d84ce8e3d567c01e8ad416da799c5c44febff7baae16fdfbf59f0b8af17b3",
+    "guest-gdb-rerun.txt": "14b0b7e6518cba8aca61de8ee6b73e375e51276d14116b5dea101425ae90515a"
+  },
+  "course_source_manifest_sha256": "e8bd88035031e8efadcad2a8aa7a60c8b2cb466d52a130f9f308b436ab622aa2",
+  "terminal_screenshots": {
+    "build-terminal.png": {
+      "source": "925fc56fe8553996fc771277b67f945a.png",
+      "sha256": "c9ac276f8b46ff8b5b9b1cfbe078ce6b19f7cdf68b58958ecadd12817ecf628e"
+    },
+    "grade-terminal.png": {
+      "source": "93e967cbaa07d4e80f9d2d75a7b66098.png",
+      "sha256": "3c3d4bd9be28a7fff10597417a3b83a03eb16865fd0190a10e513672eed9fe0f"
+    },
+    "guest-gdb-terminal.png": {
+      "source": "WSL xterm, live rerun of tools/verify_ecall.sh host",
+      "sha256": "232062c43dae4b63fafa168b5a8d3ddae39e006756c0d4f7e2ea72373da7103c"
+    },
+    "host-gdb-terminal.png": {
+      "source": "8caa4e349078aa0acae28dc3f1fffded.png",
+      "sha256": "980441d86cd64d30fd17af3d3c903dff5fd4caf63879c99354c80a1a839d03d8"
+    },
+    "qemu-terminal.png": {
+      "source": "8d60c716a076448adbeab32b673d2e3e.png",
+      "sha256": "24f04ada03127638315408485c429cb407d89b8ecbca7c7b1d2af04df45d9c55"
+    }
+  }
+}

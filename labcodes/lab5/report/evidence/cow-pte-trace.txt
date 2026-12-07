@@ -1,0 +1,16 @@
+QEMU emulator version 4.1.1
+The target architecture is set to "riscv:rv64".
+0x0000000000001000 in ?? ()
+Hardware assisted breakpoint 1 at 0xffffffffc020368c: file kern/mm/pmm.c, line 383.
+
+Temporary breakpoint 1, cow_resolve_page (pgdir=0xffffffffc04dc000, addr=8396800) at kern/mm/pmm.c:383
+383	    addr = ROUNDDOWN(addr, PGSIZE);
+store page fault: parent PID=2 child PID=3 data VA=0x802000 scause=15 sepc=0x80066e
+before: parent PTE=0x201349d3 child PTE=0x201349d3 parent PA=0x804d2000 child PA=0x804d2000 old ref=2
+Hardware assisted breakpoint 2 at 0xffffffffc0200c76: file kern/trap/trap.c, line 125.
+
+Temporary breakpoint 2, 0xffffffffc0200c76 in exception_handler (tf=0xffffffffc04dbee0) at kern/trap/trap.c:125
+125	            USER_ACCESS(tf->tval, tf->tval + 1) &&
+after:  parent PTE=0x201349d3 child PTE=0x201384d7 parent PA=0x804d2000 child PA=0x804e1000 old ref=1 new ref=1 sepc=0x80066e
+PASS: fork shares a read-only COW page and the child store splits it
+[Inferior 1 (process 1) detached]

@@ -1,0 +1,158 @@
+make: Nothing to be done for 'TARGETS'.
+The target architecture is set to "riscv:rv64".
+add symbol table from file "obj/__user_hello.out"
+Dump of assembler code for function sys_getpid:
+   0x000000000080008a <+0>:	li	a0,18
+   0x000000000080008c <+2>:	li	a1,0
+   0x000000000080008e <+4>:	li	a2,0
+   0x0000000000800090 <+6>:	li	a3,0
+   0x0000000000800092 <+8>:	li	a4,0
+   0x0000000000800094 <+10>:	li	a5,0
+   0x0000000000800096 <+12>:	ecall
+   0x000000000080009a <+16>:	sext.w	a0,a0
+   0x000000000080009c <+18>:	ret
+End of assembler dump.
+0x0000000000001000 in ?? ()
+Hardware assisted breakpoint 1 at 0xffffffffc0204918: file kern/process/proc.c, line 504.
+
+Temporary breakpoint 1, do_execve (name=name@entry=0xffffffffc02073f0 "hello", len=5, binary=0xffffffffc02653d0 "\177ELF\002\001\001", size=size@entry=43792) at kern/process/proc.c:504
+504	    char new_name[PROC_NAME_LEN + 1] = {0};
+BOOTSTRAP pid=2 frame=0xffffffffc04bdee0 kernel_top=0xffffffffc04be000
+Hardware assisted breakpoint 2 at 0xffffffffc0200dd4: file kern/trap/trapentry.S, line 130.
+
+Temporary breakpoint 2, __trapret () at kern/trap/trapentry.S:130
+130	    RESTORE_ALL
+FIRST SRET entry=0x800020 stack=0x80000000 sstatus=0x8000000000046020
+Hardware assisted breakpoint 3 at 0x800020: file user/libs/initcode.S, line 5.
+
+Temporary breakpoint 3, _start () at user/libs/initcode.S:5
+5	    call umain
+USER ENTRY pc=0x800020 sp=0x80000000
+=> 0x800020 <_start>:	jal	ra,0x8000ca <umain>
+Hardware assisted breakpoint 4 at 0x800096: file user/libs/syscall.c, line 14.
+
+Temporary breakpoint 4, syscall (fourth=0, third=0, second=0, first=0, num=18) at user/libs/syscall.c:14
+14	    asm volatile("ecall" : "+r"(a0) : "r"(a1), "r"(a2), "r"(a3), "r"(a4), "r"(a5) : "memory");
+BEFORE ECALL pc=0x800096 a0=18 user_sp=0x7fffffe0
+=> 0x800096 <sys_getpid+12>:	ecall
+Hardware assisted breakpoint 5 at 0xffffffffc0200d64: file kern/trap/trapentry.S, line 121.
+
+Temporary breakpoint 5, __alltraps () at kern/trap/trapentry.S:121
+121	    SAVE_ALL
+ECALL scause=8 sepc=0x800096 a0=18 user_sp=0x7fffffe0 kernel_top=0xffffffffc04be000 satp=0x80000000000804be
+Hardware assisted breakpoint 6 at 0xffffffffc0200cda: file kern/trap/trap.c, line 160.
+
+Temporary breakpoint 6, trap (tf=0xffffffffc04bdee0) at kern/trap/trap.c:160
+160	    if (current == NULL)
+TRAP FRAME frame=0xffffffffc04bdee0 saved_sp=0x7fffffe0 saved_pc=0x800096 sstatus=0x8000000000046020
+Hardware assisted breakpoint 7 at 0xffffffffc02056d8: file kern/syscall/syscall.c, line 37.
+
+Temporary breakpoint 7, syscall () at kern/syscall/syscall.c:37
+37	    struct trapframe *tf = current->tf;
+DISPATCH number=18 resume_pc=0x80009a pid=2
+Hardware assisted breakpoint 8 at 0xffffffffc0200e38: file kern/trap/trapentry.S, line 134.
+
+Temporary breakpoint 8, __trap_sret () at kern/trap/trapentry.S:134
+134	    sret
+=> 0xffffffffc0200e38 <__trap_sret>:	sret
+SRET sepc=0x80009a a0=2 sp=0x7fffffe0 sscratch=0xffffffffc04be000
+Hardware assisted breakpoint 9 at 0x80009a: file user/libs/syscall.c, line 15.
+
+Temporary breakpoint 9, sys_getpid () at user/libs/syscall.c:15
+15	    return (int)a0;
+USER RESUME pc=0x80009a return=2
+PASS user ecall round trip
+[Inferior 1 (process 1) detached]
+Temporary breakpoint 1 at 0x3c61da: file /home/sfm/os-course/toolchains/qemu-4.1.1-source/target/riscv/insn_trans/trans_privileged.inc.c, line 24.
+Temporary breakpoint 2 at 0x3c6277: file /home/sfm/os-course/toolchains/qemu-4.1.1-source/target/riscv/insn_trans/trans_privileged.inc.c, line 46.
+Temporary breakpoint 3 at 0x3ca5e9: file /home/sfm/os-course/toolchains/qemu-4.1.1-source/target/riscv/cpu_helper.c, line 507.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7ef86b3ff640 (LWP 2707)]
+[New Thread 0x7ef8689ff640 (LWP 2708)]
+
+OpenSBI v0.4 (Jul  2 2019 11:53:53)
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name          : QEMU Virt Machine
+Platform HART Features : RV64ACDFIMSU
+Platform Max HARTs     : 8
+Current Hart           : 0
+Firmware Base          : 0x80000000
+Firmware Size          : 112 KB
+Runtime SBI Version    : 0.1
+
+PMP0: 0x0000000080000000-0x000000008001ffff (A)
+PMP1: 0x0000000000000000-0xffffffffffffffff (A,R,W,X)
+DTB Init
+HartID: 0
+DTB Address: 0x82200000
+Physical Memory from DTB:
+  Base: 0x0000000080000000
+  Size: 0x0000000008000000 (128 MB)
+  End:  0x0000000087ffffff
+DTB init completed
+(THU.CST) os is loading ...
+
+Special kernel symbols:
+  entry  0xc020004a (virtual)
+  etext  0xc0205bf8 (virtual)
+  edata  0xc02b2f20 (virtual)
+  end    0xc02b73d4 (virtual)
+Kernel executable memory footprint: 733KB
+memory management: default_pmm_manager
+physical memory map:
+  memory: 0x0000000008000000, [0x0000000080000000, 0x0000000087ffffff].
+Page descriptors: VA=0xffffffffc02b8000 bytes=2097152; free start=0x00000000804b8000 pages=31560
+check_alloc_page() succeeded!
+check_pgdir() succeeded!
+check_boot_pgdir() succeeded!
+use SLOB allocator
+kmalloc_init() succeeded!
+check_vma_struct() succeeded!
+check_vmm() succeeded.
+++ setup timer interrupts
+[Switching to Thread 0x7ef8689ff640 (LWP 2708)]
+HOST TCG SRET guest_pc=0xffffffffc0200e38
+kernel_execve: pid = 2, name = "hello".
+Hello world!!.
+HOST TCG ECALL guest_pc=0x800096
+
+Thread 3 "qemu-system-ris" hit Temporary breakpoint 3, riscv_cpu_do_interrupt (cs=0x5e0ecd41b850) at /home/sfm/os-course/toolchains/qemu-4.1.1-source/target/riscv/cpu_helper.c:507
+507	    RISCVCPU *cpu = RISCV_CPU(cs);
+HOST BEFORE priv=0 cause=8 pc=0x800096 a0=18 medeleg=0xb109 stvec=0xffffffffc0200d64
+#0  riscv_cpu_do_interrupt (cs=0x5e0ecd41b850) at /home/sfm/os-course/toolchains/qemu-4.1.1-source/target/riscv/cpu_helper.c:507
+#1  0x00005e0ebe1ffe1f in cpu_handle_exception (cpu=0x5e0ecd41b850, ret=0x7ef8689fe90c) at /home/sfm/os-course/toolchains/qemu-4.1.1-source/accel/tcg/cpu-exec.c:506
+#2  0x00005e0ebe2004ba in cpu_exec (cpu=0x5e0ecd41b850) at /home/sfm/os-course/toolchains/qemu-4.1.1-source/accel/tcg/cpu-exec.c:712
+#3  0x00005e0ebe1b2ad6 in tcg_cpu_exec (cpu=0x5e0ecd41b850) at /home/sfm/os-course/toolchains/qemu-4.1.1-source/cpus.c:1435
+cpu_handle_exception (cpu=0x5e0ecd41b850, ret=0x7ef8689fe90c) at /home/sfm/os-course/toolchains/qemu-4.1.1-source/accel/tcg/cpu-exec.c:507
+507	            qemu_mutex_unlock_iothread();
+HOST AFTER priv=1 scause=8 sepc=0x800096 pc=0xffffffffc0200d64
+PASS QEMU delegates the user ecall to supervisor
+Temporary breakpoint 4 at 0x5e0ebe292bb5: file /home/sfm/os-course/toolchains/qemu-4.1.1-source/target/riscv/op_helper.c, line 76.
+
+Thread 3 "qemu-system-ris" hit Temporary breakpoint 4, helper_sret (env=0x5e0ecd424260, cpu_pc_deb=18446744072637910584) at /home/sfm/os-course/toolchains/qemu-4.1.1-source/target/riscv/op_helper.c:76
+76	    if (!(env->priv >= PRV_S)) {
+HOST SRET BEFORE priv=1 pc=0xffffffffc0200e38 sepc=0x80009a spp=0 spie=1
+0x00007ef868a00122 in code_gen_buffer ()
+Value returned is $1 = 8388762
+HOST SRET AFTER priv=0 sepc=0x80009a sie=1
+PASS QEMU returns the syscall from supervisor to user
+I am process 2.
+hello pass.
+all user-mode processes have quit.
+init check memory pass.
+kernel panic at kern/process/proc.c:701:
+    EOT: kernel seems ok.
+[Thread 0x7ef8689ff640 (LWP 2708) exited]
+[Thread 0x7ef86b6d2f40 (LWP 2704) exited]
+[Thread 0x7ef86b3ff640 (LWP 2707) exited]
+[New process 2704]
+[Inferior 1 (process 2704) exited normally]

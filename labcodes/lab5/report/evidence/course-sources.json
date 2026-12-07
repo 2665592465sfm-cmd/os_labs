@@ -1,0 +1,94 @@
+{
+  "fetched_date": "2026-12-01",
+  "pages": [
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5.html",
+      "path": "lab5_lab5",
+      "sha256": "d9af052a11fc1d5301272d5aba0c57356b4e61b680ad07f9474e2aa8a1efb965",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_1_goals.html",
+      "path": "lab5_lab5_1_goals",
+      "sha256": "8545036dfad732d7a8123dd39546033394c21b273ca69b22326dfa210635bdc0",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_2_1_exercises.html",
+      "path": "lab5_lab5_2_1_exercises",
+      "sha256": "8e48d7d01ef6f584f50b810769b94db173a9ff0989f60ecea8f55f72e650ada2",
+      "links": [
+        {
+          "text": "https://dirtycow.ninja/",
+          "url": "https://dirtycow.ninja/"
+        }
+      ]
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_2_2_files.html",
+      "path": "lab5_lab5_2_2_files",
+      "sha256": "5e3847b31a4fb89d7ade42286496c4a067e9ed4c94f3dde0d301089e4fbc323f",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_2_labs.html",
+      "path": "lab5_lab5_2_labs",
+      "sha256": "53fc7262f658ed9d773e29f0d143a00b1679aaf0b07fc3e113a92aa737f7f88f",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_3_1_lab_steps.html",
+      "path": "lab5_lab5_3_1_lab_steps",
+      "sha256": "7748c07c32b8d02922ddf24c7a8971b94b0da6a61d76f87c3101b15b3eafb224",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_3_2_create_user_process.html",
+      "path": "lab5_lab5_3_2_create_user_process",
+      "sha256": "8479bde65f39c31f8b8e3ab9fcd8ff8a999e382230c510387ff041236c11a2ec",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_3_3_syscall.html",
+      "path": "lab5_lab5_3_3_syscall",
+      "sha256": "a74bfe0dd837cd0624e8447d4c93d1b9cfc9f77dce254ad03ca404f622e4dee4",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_3_4_first_user.html",
+      "path": "lab5_lab5_3_4_first_user",
+      "sha256": "2f1ca5e4e2933c3f746874735d70554ccbb8fbcfa434bdc716c3104d53b291e2",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_3_5_trap_process.html",
+      "path": "lab5_lab5_3_5_trap_process",
+      "sha256": "e72107680e524ef4ca05d3f0463203c26edceb7f1a054c0dae1ef00cee840310",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_3_6_process_exit.html",
+      "path": "lab5_lab5_3_6_process_exit",
+      "sha256": "082abbf8d7bbafadde33691158645c412fc86a6261ad0c2d04da7ac7ea480e5b",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_3_user_process.html",
+      "path": "lab5_lab5_3_user_process",
+      "sha256": "080c5cb75fcc799089912b95b2f9562a730b89144f4e24c098f9e0dcf5cdc60d",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_4_gdb_ecall.html",
+      "path": "lab5_lab5_4_gdb_ecall",
+      "sha256": "ff5280292edf0d2245212f92933390cb37e89e13f0c2f1438645eed943c63760",
+      "links": []
+    },
+    {
+      "url": "http://oslab.mobisys.top/lab2026/_book/lab5/lab5_5_lab_requirement.html",
+      "path": "lab5_lab5_5_lab_requirement",
+      "sha256": "6eea505aca664ffa0108b85d65599c01347faa5f9c4de527087c5198ec15a74a",
+      "links": []
+    }
+  ]
+}
